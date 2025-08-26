@@ -58,15 +58,21 @@ func _on_inventory_changed() -> void:
 	# Re-emit a simple global signal
 	inventory_changed.emit()
 
-## -- Inventory Slot Relay -- ##
-var _registered_slots: Array[ItemSlotButton] = []
-func register_slot(slot: ItemSlotButton) -> void:
-	if slot and not _registered_slots.has(slot):
-		_registered_slots.append(slot)
+## -- Enemy Registry -- ##
+signal target_changed
+var _registered_enemy: Array[Enemy] = []
+func register_enemy(enemy: Enemy) -> void:
+	if enemy and not _registered_enemy.has(enemy):
+		_registered_enemy.append(enemy)
 		# Add signals here
-		print("Connected a slot to 'registered slots'")
-func unregister_slot(slot: ItemSlotButton) -> void:
-	if slot and _registered_slots.has(slot):
-		_registered_slots.erase(slot)
-		#if slot.inventory_changed.is_connected(_on_inventory_changed):
-			#slot.inventory_changed.disconnect(_on_inventory_changed)
+		enemy.target_selected.connect(_on_target_selected)
+		print("Connected an enemy to 'registered enemies'")
+func unregister_enemy(enemy: Enemy) -> void:
+	if enemy and _registered_enemy.has(enemy):
+		_registered_enemy.erase(enemy)
+		#if enemy.inventory_changed.is_connected(_on_inventory_changed):
+			#enemy.inventory_changed.disconnect(_on_inventory_changed)
+func _on_target_selected() -> void:
+	# Refresh all target selections with a global signal emission
+	target_changed.emit()
+	
