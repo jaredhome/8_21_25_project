@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c8l2dmmn126vs"]
+
+[ext_resource type="Texture2D" uid="uid://cay3i7ytoyoiq" path="res://Assets/Sprites/Icons/Weapons/wooden_shortsword.png" id="1_er2gl"]
+[ext_resource type="Script" uid="uid://c34qrr1s3wyro" path="res://Scripts/inventory/item.gd" id="2_edbm1"]
+
+[resource]
+script = ExtResource("2_edbm1")
+id = 1
+name = "Wooden Shortsword"
+type = "Weapon"
+icon = ExtResource("1_er2gl")
+is_stackable = false
+max_stack = 1
+description = "A solid wooden sword."
+metadata/_custom_type_script = "uid://c34qrr1s3wyro"

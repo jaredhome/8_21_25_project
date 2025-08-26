@@ -1,0 +1,79 @@
+[gd_scene load_steps=11 format=3 uid="uid://cvru7tge85uhl"]
+
+[ext_resource type="Script" uid="uid://dubas1lokyr70" path="res://Scripts/enemy/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://cdjgeuklyhxx3" path="res://Assets/Sprites/NPC/Slime/Slime_0_idle.png" id="1_hghv2"]
+[ext_resource type="Texture2D" uid="uid://dpmf0hvcmkcw1" path="res://Assets/Sprites/target_arrow.png" id="3_afpow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hghv2"]
+size = Vector2(11, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afpow"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghaa6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f0kj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afpow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_287tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0830c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1f0kj"]
+size = Vector2(20, 14)
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_1f0kj")
+
+[node name="WorldCollider" type="CollisionShape2D" parent="."]
+y_sort_enabled = true
+position = Vector2(-0.5, -4.5)
+shape = SubResource("RectangleShape2D_hghv2")
+
+[node name="Animations" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_ghaa6")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.813268
+
+[node name="TargetArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetArea"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_1f0kj")
+
+[node name="TargetIndicator" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -24)
+texture = ExtResource("3_afpow")
+
+[connection signal="input_event" from="TargetArea" to="." method="_on_target_area_input_event"]
+[connection signal="mouse_entered" from="TargetArea" to="." method="_on_target_area_mouse_entered"]

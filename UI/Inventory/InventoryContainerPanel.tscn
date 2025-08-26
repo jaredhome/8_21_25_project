@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://vncjgrcn0qk4"]
+
+[ext_resource type="Texture2D" uid="uid://dwokeisphbicx" path="res://Assets/UI/ui_panel_256x384.png" id="1_i2c7p"]
+[ext_resource type="Script" uid="uid://rv37gy6xvcr7" path="res://Scripts/inventory/inventory_container_panel.gd" id="2_y3okk"]
+[ext_resource type="PackedScene" uid="uid://bolhcbemkh6ex" path="res://UI/Inventory/SlotButton.tscn" id="3_y3okk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i2c7p"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+shadow_color = Color(0, 0, 0, 0.529412)
+
+[node name="InventoryContainerPanel" type="TextureRect"]
+mouse_filter = 2
+texture = ExtResource("1_i2c7p")
+stretch_mode = 5
+script = ExtResource("2_y3okk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContainerLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Inventory"
+label_settings = SubResource("LabelSettings_i2c7p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 16
+
+[node name="ItemSlotGrid" type="GridContainer" parent="VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="SlotButton" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton2" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton3" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton4" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton5" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton6" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton7" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton8" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton9" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2
+
+[node name="SlotButton10" parent="VBoxContainer/MarginContainer/ItemSlotGrid" instance=ExtResource("3_y3okk")]
+layout_mode = 2

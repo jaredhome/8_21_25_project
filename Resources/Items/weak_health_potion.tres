@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dn0fng72dr4ju"]
+
+[ext_resource type="Texture2D" uid="uid://cxas1tsb5wggq" path="res://Assets/Sprites/Icons/Potions/tiny_red_potion.png" id="1_scgjb"]
+[ext_resource type="Script" uid="uid://c34qrr1s3wyro" path="res://Scripts/inventory/item.gd" id="2_j8vxy"]
+
+[resource]
+script = ExtResource("2_j8vxy")
+id = 2
+name = "Weak Health Potion"
+type = "Consumable"
+icon = ExtResource("1_scgjb")
+is_stackable = true
+max_stack = 5
+description = "The coloring and taste is a bit... off. But if it saves your life, who's complaining?"
+metadata/_custom_type_script = "uid://c34qrr1s3wyro"
